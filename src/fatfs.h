@@ -379,7 +379,7 @@ class SDClass {
   fatfs::ArduinoSpiIO drv;
 #endif
   FatFs fat_fs;
-  uint8_t *work_buffer = nullptr;
+  uint8_t *work_buffer {nullptr};
 
   bool handleError(FRESULT rc) {
     if (rc != FR_OK) {
@@ -412,4 +412,4 @@ class SDClass {
 using namespace fatfs;
 #endif
 
-static fatfs::SDClass SD;
+extern fatfs::SDClass SD;
