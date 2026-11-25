@@ -169,7 +169,13 @@
 / Drive/Volume Configurations
 /---------------------------------------------------------------------------*/
 
+#ifdef CREDS_HOLDER
+/* CredsHolder will support only two partitions by design.
+   Fix that amount of volumes to decrease memory consumption for mount points */
+#define FF_VOLUMES		2
+#else
 #define FF_VOLUMES		4
+#endif
 /* Number of volumes (logical drives) to be used. (1-10)
 /  MultiIO mounts each added driver on its own logical drive number, so this
 /  must be at least as large as the number of drivers ever added to a MultiIO. */
