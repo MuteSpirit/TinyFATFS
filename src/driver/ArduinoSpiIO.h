@@ -25,9 +25,10 @@
 #pragma once
 
 #include <cstring>
+#include <Arduino.h>
+#include <SPI.h>
 
 #include "BaseIO.h"
-#include "SPI.h"
 #include "sdcommon.h"
 
 
