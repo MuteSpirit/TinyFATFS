@@ -85,7 +85,7 @@ class File : public Stream {
   /// Rather inefficient: to be avoided
   virtual int read() override {
     char buf[1] = {0};
-    size_t result = readBytes((uint8_t *)buf, 1);
+    size_t result = readBytes(buf, 1);
     return result == 1 ? buf[0] : -1;
   }
 
@@ -105,14 +105,14 @@ class File : public Stream {
     if (!isDirectory()) fs->f_sync(&file);
   }
 
-  virtual size_t readBytes(uint8_t *data, size_t len)  {
+  size_t readBytes(char *data, size_t len) {
     if (isDirectory()) return 0;
     UINT result;
     auto rc = fs->f_read(&file, data, len, &result);
     return rc == FR_OK ? result : 0;
   }
 
-  int read(void *buf, size_t nbyte) { return readBytes((uint8_t *)buf, nbyte); }
+  int read(void *buf, size_t nbyte) { return readBytes((char *)buf, nbyte); }
 
   bool seek(uint32_t pos) {
     if (isDirectory()) return 0;
@@ -195,11 +195,11 @@ class File : public Stream {
   IO *getDriver() { return fs->getDriver(); }
 
  protected:
-  FIL file = {0};
-  DIR dir = {0};
-  FILINFO info = {0};
-  FatFs *fs = nullptr;
-  bool is_open = false;
+  FIL file;
+  DIR dir;
+  FILINFO info;
+  FatFs *fs {nullptr};
+  bool is_open {false};
   String dir_path;  ///< path of the directory (used by openNextFile)
 
   /// update fs, info and is_open
@@ -211,7 +211,7 @@ class File : public Stream {
 
   size_t get_free_space() {
 #if FF_FS_MINIMIZE == 0
-    DWORD fre_clust, fre_sect;
+    DWORD fre_clust;
     FATFS *fatfs;
 
     // Get volume information and free clusters of default drive

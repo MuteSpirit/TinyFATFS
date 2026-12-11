@@ -18,7 +18,7 @@ class FatFs;  // forward declaration
 
 /// Status of Disk Functions
 enum DSTATUS {
- STA_CLEAR=0X00,
+ STA_CLEAR=0x00,
  STA_NOINIT=0x01,  /*!<  Drive not initialized */
  STA_NODISK=0x02,  /*!<  No medium in the drive */
  STA_PROTECT=0x04  /*!<  Write protected */
